@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Shield Settings</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        max-width: 760px;
+        margin: 24px auto;
+        padding: 0 12px;
+        color: #111827;
+      }
+      h1 {
+        margin-bottom: 14px;
+      }
+      .card {
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+      }
+      input[type="text"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+      }
+      button {
+        border: 0;
+        background: #2563eb;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      .danger {
+        background: #b91c1c;
+      }
+      #status {
+        font-size: 12px;
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Phishing Shield Settings</h1>
+
+    <div class="card">
+      <label><input id="silentMode" type="checkbox" /> Silent mode (hide safe link popups)</label>
+      <label><input id="compactMode" type="checkbox" /> Compact hover popup mode</label>
+      <label><input id="localOnlyMode" type="checkbox" /> Local-only mode (no cloud lookups)</label>
+      <label for="strictnessProfile">Rule profile</label>
+      <select id="strictnessProfile">
+        <option value="normal">Normal user</option>
+        <option value="strict">Strict mode</option>
+        <option value="enterprise">Enterprise mode</option>
+        <option value="student">Student / beginner mode</option>
+      </select>
+      <label for="exclusions">Excluded domains (comma separated)</label>
+      <textarea id="exclusions" rows="3" placeholder="example.com, mycompany.org"></textarea>
+      <label for="trustedDomains">Trusted domains (comma separated)</label>
+      <textarea id="trustedDomains" rows="3" placeholder="paypal.com, google.com"></textarea>
+    </div>
+
+    <div class="card">
+      <strong>Reputation providers (optional)</strong>
+      <label><input id="repEnabled" type="checkbox" /> Enable online reputation lookups</label>
+      <label><input id="repSafeBrowsing" type="checkbox" /> Google Safe Browsing</label>
+      <label><input id="repVirusTotal" type="checkbox" /> VirusTotal</label>
+      <label><input id="repPhishTank" type="checkbox" /> PhishTank (placeholder)</label>
+      <label><input id="repOpenPhish" type="checkbox" /> OpenPhish (placeholder)</label>
+      <label><input id="repUrlHaus" type="checkbox" /> URLhaus (placeholder)</label>
+    </div>
+
+    <div class="card">
+      <strong>API keys</strong>
+      <label for="safeBrowsing">Google Safe Browsing</label>
+      <input id="safeBrowsing" type="text" />
+      <label for="virusTotal">VirusTotal</label>
+      <input id="virusTotal" type="text" />
+      <label for="ipQualityScore">IPQualityScore</label>
+      <input id="ipQualityScore" type="text" />
+    </div>
+
+    <div class="card">
+      <strong>Privacy notice</strong>
+      <div id="privacyText"></div>
+    </div>
+
+    <button id="save">Save settings</button>
+    <button id="clearCache" class="danger">Clear cache</button>
+    <button id="wipeData" class="danger">Delete all local data</button>
+    <span id="status"></span>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

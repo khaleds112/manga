@@ -1,0 +1,21 @@
+{
+  "name": "phishing-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension MVP for phishing link detection",
+  "private": true,
+  "scripts": {
+    "clean": "node scripts/clean.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run clean && npm run typecheck && node scripts/build.js && node scripts/copy-static.js",
+    "watch": "npm run typecheck"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/chrome": "^0.1.38",
+    "esbuild": "^0.27.4",
+    "typescript": "^6.0.2"
+  }
+}
